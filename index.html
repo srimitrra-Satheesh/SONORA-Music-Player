@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-galaxy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SONORA – Every Language. Every Mood. One Rhythm. A premium multi-language, multi-theme music streaming experience." />
+  <title>SONORA – Your World of Music</title>
+
+  <!-- Unicode-compatible typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Creative Loading Screen -->
+  <div id="splash-loader" class="splash-loader" role="status" aria-live="polite">
+    <div class="splash-content">
+      <div class="splash-logo-ring">
+        <div class="splash-wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <h1 class="splash-brand">SONORA</h1>
+      <p class="splash-tagline" data-i18n="brand.tagline">Every Language. Every Mood. One Rhythm.</p>
+    </div>
+  </div>
+
+  <!-- Animated Ambient Background & Floating Musical Elements -->
+  <div id="ambient-bg" class="ambient-bg" aria-hidden="true">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="floating-elements">
+      <span class="float-note note-1">♪</span>
+      <span class="float-note note-2">♫</span>
+      <span class="float-note note-3">♬</span>
+      <span class="float-note note-4">♩</span>
+      <span class="float-note note-5">♭</span>
+      <span class="float-note note-6">♯</span>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside id="sidebar" class="sidebar glass-panel" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <button id="brand-home-btn" class="brand-logo" type="button" aria-label="SONORA Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.2" opacity="0.35"/>
+              <path d="M12 22V14M16 25V11M20 23V13M24 20V16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">SONORA</span>
+            <span class="brand-sub" data-i18n="brand.taglineShort">Your World of Music</span>
+          </span>
+        </button>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <span data-i18n="nav.home">Home</span>
+        </button>
+        <button class="nav-item" data-view="discover" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span data-i18n="nav.discover">Discover</span>
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span data-i18n="nav.library">Library</span>
+        </button>
+        <button class="nav-item" data-view="moods" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          <span data-i18n="nav.moods">Mood Explorer</span>
+        </button>
+        <button class="nav-item" data-view="themes" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span data-i18n="nav.themes">Theme Studio</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span data-i18n="sidebar.playlists">Your Playlists</span>
+          <button id="sidebar-new-playlist-btn" class="icon-btn small" type="button" title="Create Playlist" aria-label="Create Playlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div id="sidebar-playlists-list" class="sidebar-playlists"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="open-shortcuts-btn" class="ghost-btn full-width" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          <span data-i18n="shortcuts.title">Keyboard Shortcuts</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Top Header Bar -->
+      <header class="top-header glass-panel">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="global-search" type="search" placeholder="Search songs, artists, moods..." data-i18n-placeholder="search.placeholder" aria-label="Search music" />
+            <button id="clear-search-btn" class="icon-btn small" type="button" hidden aria-label="Clear search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Language Selector with Globe Icon -->
+          <div class="language-selector">
+            <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <select id="language-select" aria-label="Select Language">
+              <option value="en">English</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="es">Español (Spanish)</option>
+              <option value="fr">Français (French)</option>
+              <option value="de">Deutsch (German)</option>
+              <option value="ja">日本語 (Japanese)</option>
+            </select>
+          </div>
+
+          <button id="quick-theme-btn" class="icon-btn" type="button" title="Theme Studio" aria-label="Open Theme Studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+
+          <button id="header-expand-player-btn" class="pill-btn primary-soft" type="button">
+            <span class="eq-mini" id="header-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span data-i18n="player.nowPlaying">Now Playing</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Views Container -->
+      <main id="views-container" class="views-container">
+        <!-- 1. HOME DASHBOARD -->
+        <section id="view-home" class="view active" aria-label="Home Dashboard">
+          <div class="hero-welcome">
+            <div class="hero-greeting-row">
+              <div>
+                <p id="welcome-greeting" class="greeting-eyebrow">Good Evening</p>
+                <h2 class="hero-title" data-i18n="home.welcomeTitle">Your World of Music Awaits</h2>
+              </div>
+              <p class="hero-tagline" data-i18n="brand.tagline">Every Language. Every Mood. One Rhythm.</p>
+            </div>
+          </div>
+
+          <!-- Featured Album Banner -->
+          <div id="featured-album-card" class="featured-banner glass-card">
+            <div class="featured-art-wrap">
+              <img id="featured-art" src="" alt="Featured Album Artwork" />
+            </div>
+            <div class="featured-info">
+              <span class="badge accent-badge" data-i18n="home.featuredAlbum">Featured Album</span>
+              <h3 id="featured-title">Celestial Echoes</h3>
+              <p id="featured-artist" class="featured-artist">Aarav &amp; The Horizon</p>
+              <p id="featured-desc" class="featured-desc" data-i18n="home.featuredDesc">An atmospheric blend of ambient synths, acoustic strings, and soulful melodies across borders.</p>
+              <div class="featured-actions">
+                <button id="play-featured-btn" class="pill-btn primary" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span data-i18n="actions.playNow">Play Now</span>
+                </button>
+                <button id="explore-moods-btn" class="pill-btn glass" type="button">
+                  <span data-i18n="actions.exploreMoods">Explore Moods</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mood-Based Categories Strip -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="home.categories">Browse Categories</h3>
+              <button class="text-btn" data-jump-library="all" type="button" data-i18n="actions.seeAll">See All</button>
+            </div>
+            <div id="home-categories-grid" class="categories-strip"></div>
+          </section>
+
+          <!-- Trending Tracks -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="home.trending">Trending Tracks</h3>
+              <button class="text-btn" data-jump-library="all" type="button" data-i18n="actions.seeAll">See All</button>
+            </div>
+            <div id="home-trending-grid" class="cards-grid"></div>
+          </section>
+
+          <!-- Recently Played -->
+          <section class="dashboard-section" id="home-recent-section">
+            <div class="section-header">
+              <h3 data-i18n="home.recentlyPlayed">Recently Played</h3>
+              <button class="text-btn" data-jump-library="recent" type="button" data-i18n="actions.seeAll">See All</button>
+            </div>
+            <div id="home-recent-grid" class="cards-grid"></div>
+          </section>
+
+          <!-- Popular Playlists & Daily Discovery -->
+          <div class="two-col-dashboard">
+            <section class="dashboard-section">
+              <div class="section-header">
+                <h3 data-i18n="home.popularPlaylists">Popular Playlists</h3>
+              </div>
+              <div id="home-playlists-grid" class="playlists-grid"></div>
+            </section>
+
+            <section class="dashboard-section">
+              <div class="section-header">
+                <h3 data-i18n="home.dailyDiscovery">Daily Music Discovery</h3>
+              </div>
+              <div id="home-discovery-card" class="discovery-card glass-card"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 2. DISCOVER VIEW -->
+        <section id="view-discover" class="view" aria-label="Discover Music">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="discover.title">Discover Music</h2>
+              <p class="view-subtitle" data-i18n="discover.subtitle">Explore 13 music languages, 12 genres, trending tracks, and new releases.</p>
+            </div>
+          </div>
+
+          <!-- Language-Based Collections -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="discover.languages">Browse by Music Language</h3>
+            </div>
+            <div id="discover-languages-grid" class="categories-strip"></div>
+          </section>
+
+          <!-- Genre-Based Collections -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="discover.genres">Browse by Genre</h3>
+            </div>
+            <div id="discover-genres-grid" class="categories-strip"></div>
+          </section>
+
+          <!-- Filtered Discover Results -->
+          <section id="discover-filter-results" class="dashboard-section glass-card" style="padding: 18px;" hidden>
+            <div class="section-header">
+              <h3 id="discover-filter-title">Filtered Tracks</h3>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <button id="discover-play-filtered-btn" class="pill-btn primary" type="button" data-i18n="actions.playAll">Play All</button>
+                <button id="discover-clear-filter-btn" class="pill-btn glass" type="button" data-i18n="actions.seeAll">All</button>
+              </div>
+            </div>
+            <div id="discover-filtered-list" class="track-list"></div>
+          </section>
+
+          <!-- New Releases -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="discover.newReleases">New Releases</h3>
+            </div>
+            <div id="discover-new-grid" class="cards-grid"></div>
+          </section>
+
+          <!-- Popular Artists -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="discover.popularArtists">Popular Artists</h3>
+            </div>
+            <div id="discover-artists-grid" class="cards-grid"></div>
+          </section>
+
+          <!-- Featured Albums -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h3 data-i18n="discover.featuredAlbums">Featured Albums</h3>
+            </div>
+            <div id="discover-albums-grid" class="cards-grid"></div>
+          </section>
+        </section>
+
+        <!-- 3. MUSIC LIBRARY -->
+        <section id="view-library" class="view" aria-label="Music Library">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="library.title">Music Library</h2>
+              <p class="view-subtitle" data-i18n="library.subtitle">All your tracks, albums, artists, favorites, and custom playlists.</p>
+            </div>
+            <button id="library-new-playlist-btn" class="pill-btn primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="library.createPlaylist">Create Playlist</span>
+            </button>
+          </div>
+
+          <!-- Library Tabs -->
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-lib-tab="all" role="tab" aria-selected="true" data-i18n="library.tabs.all">All Songs</button>
+            <button class="tab-btn" data-lib-tab="albums" role="tab" aria-selected="false" data-i18n="library.tabs.albums">Albums</button>
+            <button class="tab-btn" data-lib-tab="artists" role="tab" aria-selected="false" data-i18n="library.tabs.artists">Artists</button>
+            <button class="tab-btn" data-lib-tab="recent" role="tab" aria-selected="false" data-i18n="library.tabs.recent">Recently Played</button>
+            <button class="tab-btn" data-lib-tab="favorites" role="tab" aria-selected="false" data-i18n="library.tabs.favorites">Favorites</button>
+            <button class="tab-btn" data-lib-tab="playlists" role="tab" aria-selected="false" data-i18n="library.tabs.playlists">Custom Playlists</button>
+          </div>
+
+          <!-- Filter & Sort Controls -->
+          <div id="library-controls" class="library-controls glass-card">
+            <div class="control-group">
+              <label for="library-category-filter" data-i18n="library.filterCategory">Category</label>
+              <select id="library-category-filter"></select>
+            </div>
+            <div class="control-group">
+              <label for="library-sort" data-i18n="library.sortBy">Sort By</label>
+              <select id="library-sort">
+                <option value="default" data-i18n="library.sortDefault">Featured Order</option>
+                <option value="title-asc" data-i18n="library.sortTitleAsc">Title (A–Z)</option>
+                <option value="title-desc" data-i18n="library.sortTitleDesc">Title (Z–A)</option>
+                <option value="artist-asc" data-i18n="library.sortArtistAsc">Artist (A–Z)</option>
+              </select>
+            </div>
+            <div class="control-stats">
+              <span id="library-count-label">0 tracks</span>
+            </div>
+          </div>
+
+          <!-- Library Content Area -->
+          <div id="library-content" class="library-content"></div>
+        </section>
+
+        <!-- 3. MOOD EXPLORER -->
+        <section id="view-moods" class="view" aria-label="Mood Explorer">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="moods.title">Mood Explorer</h2>
+              <p class="view-subtitle" data-i18n="moods.subtitle">Choose how you feel and let SONORA curate the perfect soundscape.</p>
+            </div>
+          </div>
+
+          <div id="moods-grid" class="moods-grid"></div>
+
+          <div id="mood-results-section" class="mood-results glass-card">
+            <div class="mood-results-header">
+              <div>
+                <span class="badge accent-badge" data-i18n="moods.selectedMood">Selected Mood</span>
+                <h3 id="selected-mood-title">Happy</h3>
+              </div>
+              <button id="play-mood-all-btn" class="pill-btn primary" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="actions.playAll">Play All</span>
+              </button>
+            </div>
+            <div id="mood-tracks-list" class="track-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. THEME STUDIO -->
+        <section id="view-themes" class="view" aria-label="Theme Studio">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="themes.title">Theme Studio</h2>
+              <p class="view-subtitle" data-i18n="themes.subtitle">Personalize SONORA's atmosphere with live animated themes.</p>
+            </div>
+          </div>
+
+          <div id="themes-grid" class="themes-grid"></div>
+        </section>
+
+        <!-- 5. SETTINGS & PERSONALIZATION -->
+        <section id="view-settings" class="view" aria-label="Settings">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title" data-i18n="settings.title">Settings &amp; Personalization</h2>
+              <p class="view-subtitle" data-i18n="settings.subtitle">Customize language, theme, audio playback, and visual effects.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Language & Appearance -->
+            <div class="settings-card glass-card">
+              <h3 data-i18n="settings.appearance">Language &amp; Appearance</h3>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.language">Interface Language</div>
+                  <div class="setting-desc" data-i18n="settings.languageDesc">Translates menus, controls, and labels immediately.</div>
+                </div>
+                <select id="settings-language-select" class="styled-select">
+                  <option value="en">English</option>
+                  <option value="ta">தமிழ் (Tamil)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                  <option value="te">తెలుగు (Telugu)</option>
+                  <option value="ml">മലയാളം (Malayalam)</option>
+                  <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  <option value="es">Español (Spanish)</option>
+                  <option value="fr">Français (French)</option>
+                  <option value="de">Deutsch (German)</option>
+                  <option value="ja">日本語 (Japanese)</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.theme">Active Theme</div>
+                  <div class="setting-desc" data-i18n="settings.themeDesc">Switch between 6 curated visual atmospheres.</div>
+                </div>
+                <select id="settings-theme-select" class="styled-select"></select>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.animations">Background &amp; Floating Animations</div>
+                  <div class="setting-desc" data-i18n="settings.animationsDesc">Toggle ambient orbs and floating musical elements.</div>
+                </div>
+                <label class="toggle-switch">
+                  <input id="setting-animations" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Audio & Playback -->
+            <div class="settings-card glass-card">
+              <h3 data-i18n="settings.playback">Audio &amp; Playback</h3>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.defaultVolume">Default Volume</div>
+                  <div class="setting-desc" data-i18n="settings.defaultVolumeDesc">Preferred volume level saved across sessions.</div>
+                </div>
+                <div class="volume-setting-wrap">
+                  <input id="setting-volume" type="range" min="0" max="100" value="80" />
+                  <span id="setting-volume-val">80%</span>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.autoplay">Autoplay Next Track</div>
+                  <div class="setting-desc" data-i18n="settings.autoplayDesc">Automatically continue to the next song when a track ends.</div>
+                </div>
+                <label class="toggle-switch">
+                  <input id="setting-autoplay" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.equalizer">Animated Equalizer Bars</div>
+                  <div class="setting-desc" data-i18n="settings.equalizerDesc">Show live equalizer animation on the active track.</div>
+                </div>
+                <label class="toggle-switch">
+                  <input id="setting-equalizer" type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Data & Reset -->
+            <div class="settings-card glass-card full-span">
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label" data-i18n="settings.resetTitle">Reset Preferences</div>
+                  <div class="setting-desc" data-i18n="settings.resetDesc">Restore default theme, language, volume, and playback settings.</div>
+                </div>
+                <button id="reset-preferences-btn" class="pill-btn danger-soft" type="button" data-i18n="settings.resetBtn">Reset to Defaults</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" class="mobile-nav glass-panel" aria-label="Mobile Navigation">
+    <button class="mobile-nav-item active" data-view="home" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span data-i18n="nav.home">Home</span>
+    </button>
+    <button class="mobile-nav-item" data-view="discover" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span data-i18n="nav.discover">Discover</span>
+    </button>
+    <button class="mobile-nav-item" data-view="library" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span data-i18n="nav.library">Library</span>
+    </button>
+    <button class="mobile-nav-item" data-view="moods" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+      <span data-i18n="nav.moods">Moods</span>
+    </button>
+    <button class="mobile-nav-item" data-view="themes" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      <span data-i18n="nav.themes">Themes</span>
+    </button>
+    <button class="mobile-nav-item" data-view="settings" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="nav.settings">Settings</span>
+    </button>
+  </nav>
+
+  <!-- MINI PLAYER BAR -->
+  <footer id="mini-player" class="mini-player glass-panel" aria-label="Music Player Bar">
+    <div class="mini-progress-track" id="mini-progress-track" role="slider" aria-label="Seek progress" tabindex="0">
+      <div class="mini-progress-fill" id="mini-progress-fill"></div>
+    </div>
+
+    <div class="mini-player-inner">
+      <!-- Track Info -->
+      <div class="mini-track-info" id="mini-expand-trigger">
+        <div class="mini-art-wrap">
+          <img id="mini-art" src="" alt="Current Track Artwork" />
+          <div class="mini-eq-overlay" id="mini-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="mini-meta">
+          <div id="mini-title" class="mini-title">Select a Track</div>
+          <div id="mini-artist" class="mini-artist">SONORA</div>
+        </div>
+      </div>
+
+      <!-- Center Controls -->
+      <div class="mini-controls-center">
+        <div class="player-buttons">
+          <button id="mini-shuffle-btn" class="icon-btn control-secondary" type="button" title="Shuffle" aria-label="Shuffle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          </button>
+          <button id="mini-prev-btn" class="icon-btn" type="button" title="Previous" aria-label="Previous Track">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+          <button id="mini-play-btn" class="play-pause-btn" type="button" title="Play / Pause" aria-label="Play or Pause">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <button id="mini-next-btn" class="icon-btn" type="button" title="Next" aria-label="Next Track">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+          <button id="mini-repeat-btn" class="icon-btn control-secondary" type="button" title="Repeat" aria-label="Repeat Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span class="repeat-one-badge" hidden>1</span>
+          </button>
+        </div>
+
+        <div class="seek-bar-row desktop-only-flex">
+          <span id="mini-current-time" class="time-label">0:00</span>
+          <input id="mini-seek-slider" class="range-slider" type="range" min="0" max="100" value="0" aria-label="Track progress" />
+          <span id="mini-total-time" class="time-label">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right Extras -->
+      <div class="mini-controls-right">
+        <button id="mini-fav-btn" class="icon-btn" type="button" title="Favorite" aria-label="Toggle Favorite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+
+        <div class="volume-control desktop-only-flex">
+          <button id="mini-mute-btn" class="icon-btn" type="button" title="Mute / Unmute" aria-label="Mute or Unmute">
+            <svg class="vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <input id="mini-volume-slider" class="range-slider volume-slider" type="range" min="0" max="100" value="80" aria-label="Volume" />
+        </div>
+
+        <button id="toggle-queue-btn" class="icon-btn" type="button" title="Up Next Queue" aria-label="Toggle Queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+
+        <button id="expand-full-btn" class="icon-btn" type="button" title="Expand Full Player" aria-label="Expand Full Player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL PLAYER OVERLAY -->
+  <div id="full-player" class="full-player" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full Music Player">
+    <div class="full-player-bg" id="full-player-bg"></div>
+    <div class="full-player-content">
+      <div class="full-player-topbar">
+        <button id="collapse-full-btn" class="icon-btn glass-btn" type="button" aria-label="Collapse Player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="full-player-header-label">
+          <span class="eyebrow" data-i18n="player.nowPlaying">Now Playing</span>
+          <span id="full-album-name" class="sub-album">SONORA Collection</span>
+        </div>
+        <button id="full-add-playlist-btn" class="icon-btn glass-btn" type="button" title="Add to Playlist" aria-label="Add to Playlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="full-player-grid">
+        <!-- Left: Large Artwork & Controls -->
+        <div class="full-player-left">
+          <div class="full-art-frame" id="full-art-frame">
+            <img id="full-art" src="" alt="Full Album Artwork" />
+            <div class="full-art-glow"></div>
+          </div>
+
+          <div class="full-track-meta">
+            <div>
+              <h2 id="full-title">Select a Track</h2>
+              <p id="full-artist">SONORA</p>
+            </div>
+            <button id="full-fav-btn" class="icon-btn large" type="button" aria-label="Toggle Favorite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <div class="full-seek-wrap">
+            <input id="full-seek-slider" class="range-slider" type="range" min="0" max="100" value="0" aria-label="Full player seek" />
+            <div class="full-time-row">
+              <span id="full-current-time">0:00</span>
+              <span id="full-total-time">0:00</span>
+            </div>
+          </div>
+
+          <div class="full-controls-row">
+            <button id="full-shuffle-btn" class="icon-btn" type="button" aria-label="Shuffle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button id="full-prev-btn" class="icon-btn large" type="button" aria-label="Previous Track">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.2"/></svg>
+            </button>
+            <button id="full-play-btn" class="play-pause-btn xl" type="button" aria-label="Play or Pause">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <button id="full-next-btn" class="icon-btn large" type="button" aria-label="Next Track">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.2"/></svg>
+            </button>
+            <button id="full-repeat-btn" class="icon-btn" type="button" aria-label="Repeat Mode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span class="repeat-one-badge" hidden>1</span>
+            </button>
+          </div>
+
+          <div class="full-volume-row">
+            <button id="full-mute-btn" class="icon-btn" type="button" aria-label="Mute or Unmute">
+              <svg class="vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <svg class="vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <input id="full-volume-slider" class="range-slider" type="range" min="0" max="100" value="80" aria-label="Full player volume" />
+          </div>
+        </div>
+
+        <!-- Right: Lyrics & Equalizer -->
+        <div class="full-player-right glass-card">
+          <div class="lyrics-header">
+            <h3 data-i18n="player.lyrics">Original Lyrics</h3>
+            <div class="full-eq-bars" id="full-eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div id="full-lyrics-body" class="lyrics-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Create Playlist Modal -->
+  <dialog id="playlist-modal" class="sonora-dialog glass-panel">
+    <form method="dialog" id="playlist-form">
+      <div class="dialog-header">
+        <h3 data-i18n="library.createPlaylist">Create Playlist</h3>
+        <button type="button" class="icon-btn small dialog-close" data-close-dialog="playlist-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label for="playlist-name-input" data-i18n="library.playlistName">Playlist Name</label>
+        <input id="playlist-name-input" type="text" required maxlength="40" placeholder="Late Night Vibes..." data-i18n-placeholder="library.playlistPlaceholder" />
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="pill-btn glass" data-close-dialog="playlist-modal" data-i18n="actions.cancel">Cancel</button>
+        <button type="submit" class="pill-btn primary" data-i18n="actions.create">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add to Playlist Modal -->
+  <dialog id="add-to-playlist-modal" class="sonora-dialog glass-panel">
+    <div class="dialog-header">
+      <h3 data-i18n="library.addToPlaylist">Add to Playlist</h3>
+      <button type="button" class="icon-btn small dialog-close" data-close-dialog="add-to-playlist-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="add-to-playlist-list" class="dialog-playlist-list"></div>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <dialog id="shortcuts-modal" class="sonora-dialog glass-panel">
+    <div class="dialog-header">
+      <h3 data-i18n="shortcuts.title">Keyboard Shortcuts</h3>
+      <button type="button" class="icon-btn small dialog-close" data-close-dialog="shortcuts-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="shortcuts-list">
+      <div class="shortcut-row"><kbd>Space</kbd><span data-i18n="shortcuts.playPause">Play / Pause</span></div>
+      <div class="shortcut-row"><kbd>←</kbd> / <kbd>→</kbd><span data-i18n="shortcuts.seek">Seek ±5s</span></div>
+      <div class="shortcut-row"><kbd>↑</kbd> / <kbd>↓</kbd><span data-i18n="shortcuts.volume">Volume ±10%</span></div>
+      <div class="shortcut-row"><kbd>N</kbd> / <kbd>P</kbd><span data-i18n="shortcuts.nextPrev">Next / Previous Track</span></div>
+      <div class="shortcut-row"><kbd>M</kbd><span data-i18n="shortcuts.mute">Mute / Unmute</span></div>
+      <div class="shortcut-row"><kbd>S</kbd><span data-i18n="shortcuts.shuffle">Toggle Shuffle</span></div>
+      <div class="shortcut-row"><kbd>R</kbd><span data-i18n="shortcuts.repeat">Cycle Repeat Mode</span></div>
+      <div class="shortcut-row"><kbd>F</kbd><span data-i18n="shortcuts.fullPlayer">Toggle Full Player</span></div>
+    </div>
+  </dialog>
+
+  <!-- UP NEXT QUEUE DRAWER -->
+  <aside id="queue-drawer" class="queue-drawer glass-panel" aria-label="Playback Queue" hidden>
+    <div class="queue-drawer-header">
+      <h3 data-i18n="queue.title">Up Next Queue</h3>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="clear-queue-btn" class="text-btn" type="button" data-i18n="queue.clear">Clear</button>
+        <button id="close-queue-btn" class="icon-btn small" type="button" aria-label="Close Queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="queue-list" class="queue-list"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Core HTML Audio Element -->
+  <audio id="audio-player" preload="metadata"></audio>
+
+  <script src="catalogue.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
